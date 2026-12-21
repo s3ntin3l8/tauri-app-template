@@ -7,6 +7,17 @@ on:
     branches: ["main"]
 
 jobs:
+  # File-size ratchet (github.com/s3ntin3l8/filelength): no file may pass 1200
+  # code lines; files already over are baselined in .filelength-baseline.json
+  # and may only shrink.
+  file-length:
+    name: File length
+    permissions:
+      contents: read
+    uses: s3ntin3l8/.github/.github/workflows/file-length.yml@main
+    with:
+      version: v0.2.0
+
   ci-tauri:
     permissions:
       contents: read
