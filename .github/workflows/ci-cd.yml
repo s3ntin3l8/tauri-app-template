@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: ["main"]
 
+# A new push to a pull request cancels its older run. `run_id` gives every other
+# run its own group, so pushes to main are never cancelled or dropped.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   # File-size ratchet (github.com/s3ntin3l8/filelength): no file may pass 1200
   # code lines; files already over are baselined in .filelength-baseline.json
