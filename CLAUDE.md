@@ -38,10 +38,16 @@ protection check yet — it needs a stretch of real runs to prove non-flaky
 first, same reasoning `mullion-session-manager` applied to its own
 `test-windows`/`test-macos` jobs.
 
-**No CodeQL.** CodeQL has no Rust language support at all (Go, Python,
-JS/TS, C/C++, C#, Java/Kotlin, Swift — not Rust). `cargo audit` (dependency
-vulnerability scanning, wired into `ci-tauri.yml`) is the closest available
-substitute — it is not the same kind of coverage.
+`macos-retry.yml` re-runs a `main` run whose macOS job GitHub cancelled because
+no hosted runner was free ("not acquired by Runner"). It matches `ci-cd.yml` by
+its `name:`, so change both together.
+
+**No CodeQL yet.** CodeQL supports Rust; to add it, call the shared `codeql.yml`
+with `languages: rust`. `cargo audit` (wired into `ci-tauri.yml`) covers only
+known-vulnerable dependencies.
+
+**One version.** Release Please bumps `src-tauri/Cargo.toml`. `tauri.conf.json`
+has no `version` on purpose: Tauri then uses the crate's, so the two can't drift.
 
 ## Git workflow
 

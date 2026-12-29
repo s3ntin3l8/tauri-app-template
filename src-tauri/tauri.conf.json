@@ -1,7 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "tauri-app-template",
-  "version": "0.1.0",
   "identifier": "com.s3ntin3l8.tauri-app-template",
   "build": {
     "frontendDist": "../dist",
