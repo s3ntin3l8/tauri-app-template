@@ -33,9 +33,27 @@ repos:
         types: [rust]
         pass_filenames: false
 
+      - id: cargo-lock-check
+        name: Cargo.lock freshness (check)
+        # CI builds with --locked, so an out-of-sync Cargo.lock fails there.
+        entry: bash -c 'cd src-tauri && cargo metadata --locked --format-version 1 > /dev/null'
+        language: system
+        types: [rust]
+        pass_filenames: false
+
       - id: cargo-test
         name: cargo test
         entry: bash -c 'cd src-tauri && cargo test --all-features'
+        language: system
+        types: [rust]
+        pass_filenames: false
+        stages: [pre-push]
+
+      - id: cargo-audit
+        name: cargo audit
+        # Installed into the repo's .bin/. `cargo install --root DIR` adds its
+        # own bin/ under DIR, hence the doubled path.
+        entry: bash -c 'cargo install --root "$(git rev-parse --show-toplevel)/.bin" cargo-audit --quiet && "$(git rev-parse --show-toplevel)/.bin/bin/cargo-audit" audit --file src-tauri/Cargo.lock'
         language: system
         types: [rust]
         pass_filenames: false
